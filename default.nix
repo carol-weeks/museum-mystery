@@ -2,7 +2,7 @@
 
 pkgs.python3Packages.buildPythonApplication {
   pname = "museum-mystery";
-  version = "1.0.0";
+  version = "1.1.0";
   format = "other";
   src = ./.;
 
@@ -18,6 +18,7 @@ pkgs.python3Packages.buildPythonApplication {
 
   dontWrapGApps = true;
   installPhase = ''
+    install -Dm644 app_voices.py $out/${pkgs.python3.sitePackages}/app_voices.py
     install -Dm755 museum_mystery.py $out/bin/museum-mystery
     install -Dm644 museum-mystery.desktop $out/share/applications/museum-mystery.desktop
   '';

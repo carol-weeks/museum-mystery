@@ -33,6 +33,8 @@ gi.require_version("Gtk", "3.0")
 gi.require_version("Gdk", "3.0")
 from gi.repository import Gdk, GLib, Gtk  # noqa: E402
 
+import app_voices  # noqa: E402
+
 try:
     gi.require_version("Gst", "1.0")
     from gi.repository import Gst  # noqa: E402
@@ -349,7 +351,7 @@ class Brain:
 # Speech and sound
 # --------------------------------------------------------------------------
 class Speaker:
-    """espeak-ng voice. Messages queue up; urgent ones interrupt."""
+    """The voice chosen in app_voices. Messages queue up; urgent ones interrupt."""
 
     def __init__(self):
         self.exe = shutil.which("espeak-ng") or shutil.which("espeak")
@@ -377,8 +379,7 @@ class Speaker:
         if self.queue and not (self.proc is not None and self.proc.poll() is None):
             text = self.queue.pop(0)
             try:
-                self.proc = subprocess.Popen([self.exe, "-s", str(self.rate), "--", text],
-                                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                self.proc = app_voices.start(text, self.rate)
             except OSError:
                 self.proc = None
         return True
@@ -869,7 +870,7 @@ class MuseumMystery(Gtk.Window):
     def build_options(self):
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6, margin=12)
         for label, key, tip in (
-                ("Built-in _voice (espeak)", "speech", "Speak what happens in the game"),
+                ("Built-in _voice", "speech", "Speak what happens in the game"),
                 ("Speak the _focused control", "speak_focus",
                  "The built-in voice reads buttons and boxes as you Tab to them. Turn off if you use Orca."),
                 ("Sound _effects", "sounds", "Dice, footsteps, doors, cards and more"),
@@ -892,6 +893,8 @@ class MuseumMystery(Gtk.Window):
         row.pack_start(lab, False, False, 0)
         row.pack_start(rate, False, False, 0)
         box.pack_start(row, False, False, 0)
+        box.pack_start(app_voices.voice_row(before=self.speaker.stop, get_rate=lambda: self.speaker.rate),
+                       False, False, 0)
         row = Gtk.Box(spacing=8)
         lab = Gtk.Label.new_with_mnemonic("_Computer speed:")
         names = list(SPEEDS)
