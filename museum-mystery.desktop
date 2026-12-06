@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Museum Mystery
+GenericName=Deduction Board Game
+Comment=Find who stole the golden astrolabe, with what, and where. Works with screen readers.
+Exec=museum-mystery
+Icon=applications-games
+Terminal=false
+Categories=Game;BoardGame;Accessibility;GTK;
+Keywords=mystery;detective;deduction;board;game;blind;accessible;
