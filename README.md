@@ -103,3 +103,8 @@ later version. See [LICENSE](LICENSE).
 
 The desktop app can speak with any English voice in Speech Dispatcher (such as OpenEVV and RHVoice) or
 with classic eSpeak. Choose one in the "Voice for all my apps" list. Your choice works in all the apps.
+
+## Android
+
+The Android app is in `mobile/`. Build it with `cd mobile/android && nix-shell sdk.nix --run ./build.sh`.
+Keep `mobile/android/release.keystore` and its password file safe. They are not in git, and updates must be signed with the same key.
